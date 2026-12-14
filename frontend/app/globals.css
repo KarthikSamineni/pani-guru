@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — "Vibrant Horizon".
+ * Brand colours from the style guide sit on the 400–600 steps of each scale;
+ * components use the scales (primary-600, neutral-500, …) or the semantic
+ * aliases below, never raw hex. Neutral greys are lavender-tinted.
+ */
+
+/* Class-based dark mode: <html class="dark">. Light is the default design. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary purple #6C5CE7 */
+  --color-primary-50: #f3f1fe;
+  --color-primary-100: #e7e3fd;
+  --color-primary-200: #d0c9fb;
+  --color-primary-300: #b0a5f7;
+  --color-primary-400: #8f81f1;
+  --color-primary-500: #7b6cec;
+  --color-primary-600: #6c5ce7;
+  --color-primary-700: #5847d1;
+  --color-primary-800: #4838ab;
+  --color-primary-900: #3a2e86;
+  --color-primary-950: #241c55;
+
+  /* Neutrals: canvas #F8F9FE … primary text #20243A. 500 is darkened from #7B8195 for 4.5:1 on white. */
+  --color-neutral-50: #f8f9fe;
+  --color-neutral-100: #f1f2fa;
+  --color-neutral-200: #e4e6f2;
+  --color-neutral-300: #cdd0e0;
+  --color-neutral-400: #a3a8bc;
+  --color-neutral-500: #6b7186;
+  --color-neutral-600: #5a5f74;
+  --color-neutral-700: #444960;
+  --color-neutral-800: #2e3248;
+  --color-neutral-900: #20243a;
+  --color-neutral-950: #151827;
+
+  /* Secondary blue #3498DB */
+  --color-secondary-50: #ebf5fb;
+  --color-secondary-100: #d6eaf8;
+  --color-secondary-200: #aed6f1;
+  --color-secondary-300: #85c1e9;
+  --color-secondary-400: #5dade2;
+  --color-secondary-500: #3498db;
+  --color-secondary-600: #2a80ba;
+  --color-secondary-700: #216796;
+  --color-secondary-800: #1a5276;
+  --color-secondary-900: #143f5b;
+
+  /* Success green #00B894 */
+  --color-green-50: #e6f8f4;
+  --color-green-100: #ccf1e9;
+  --color-green-200: #99e3d4;
+  --color-green-300: #66d5be;
+  --color-green-400: #33c6a9;
+  --color-green-500: #00b894;
+  --color-green-600: #00a383;
+  --color-green-700: #00806a;
+  --color-green-800: #006656;
+  --color-green-900: #004d41;
+  --color-green-950: #00382d;
+
+  /* Warning orange #FDCB6E */
+  --color-orange-50: #fff9ec;
+  --color-orange-100: #fef2d7;
+  --color-orange-200: #fee6b0;
+  --color-orange-300: #fdd88c;
+  --color-orange-400: #fdcb6e;
+  --color-orange-500: #f5b544;
+  --color-orange-600: #e09b21;
+  --color-orange-700: #a86f0c;
+  --color-orange-800: #845a10;
+  --color-orange-900: #6b4610;
+  --color-orange-950: #432a06;
+  --color-amber-50: var(--color-orange-50);
+  --color-amber-200: var(--color-orange-200);
+  --color-amber-300: var(--color-orange-300);
+  --color-amber-900: var(--color-orange-900);
+  --color-amber-950: var(--color-orange-950);
+
+  /* Coral #FF7675 (danger) */
+  --color-red-50: #fff1f1;
+  --color-red-100: #ffe2e2;
+  --color-red-200: #ffc6c5;
+  --color-red-300: #ffa3a2;
+  --color-red-400: #ff7675;
+  --color-red-500: #f65857;
+  --color-red-600: #d93c3b;
+  --color-red-700: #b72e2d;
+  --color-red-800: #962827;
+  --color-red-900: #742222;
+  --color-red-950: #420f0f;
+
+  /* Pink #FD79A8 */
+  --color-pink-50: #fff0f6;
+  --color-pink-100: #ffe1ec;
+  --color-pink-200: #fec3d9;
+  --color-pink-400: #fd79a8;
+  --color-pink-500: #f35b93;
+  --color-pink-600: #d93f78;
+  --color-pink-700: #b52f62;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(32 36 58 / 0.04), 0 4px 16px rgb(108 92 231 / 0.06);
+  --shadow-pop: 0 12px 32px rgb(32 36 58 / 0.14);
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+  background-image: radial-gradient(1200px 400px at 100% -10%, rgb(108 92 231 / 0.06), transparent 60%);
+}
+
+.dark body {
+  background-image: none;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-600;
+}
+
+/* Shared surfaces, so cards and panels look the same everywhere. */
+@utility surface {
+  @apply rounded-2xl border border-neutral-200/80 bg-white shadow-(--shadow-card) dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none;
+}
